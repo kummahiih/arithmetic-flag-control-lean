@@ -1,0 +1,7 @@
+{
+  "checks": [
+    {"run": "verify_arithmetic_flag_control.py", "timeout_seconds": 90},
+    {"run": "verify_flags.py", "timeout_seconds": 90},
+    {"run": "verify_category_roots.py", "timeout_seconds": 90}
+  ]
+}

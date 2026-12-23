@@ -1,0 +1,40 @@
+name = "arithmetic_flag_control"
+version = "4.0.0"
+srcDir = "lean"
+defaultTargets = ["ArithmeticFlagControlProofs"]
+
+[[lean_lib]]
+name = "ArithmeticFlagControlProofs"
+roots = [
+  "AClaims",
+  "AgreementLiftCount",
+  "ArithmeticFlagControl",
+  "ArithmeticGuards",
+  "BlockEncoder",
+  "BlockHermiteCounting",
+  "BlockQuotientMetric",
+  "BoundedFlagSearch",
+  "CategoryEquation",
+  "ChartSubgroups",
+  "ChoiceRoots",
+  "CutScan",
+  "ExteriorStage",
+  "FiltrationWords",
+  "FlagExamples",
+  "FlagRealizations",
+  "GeneralHermite",
+  "GuardedTransformation",
+  "GuardedTransport",
+  "HermiteClassification",
+  "HermiteDeterminant",
+  "IndexCharts",
+  "OrthogonalComponents",
+  "RootMinorSupport",
+  "RootRowSum",
+  "RootStabilityMargin",
+  "ScaledThreshold",
+  "StabilityCoordinateBounds",
+  "TransformationAlgebra",
+  "WeightedFlagCertificate",
+  "WeightedIndexEnumeration",
+]
