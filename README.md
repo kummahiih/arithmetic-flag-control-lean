@@ -2,13 +2,19 @@
 
 Lean 4 proofs and exact finite checks for Pauli Rikula's fourth revision.
 
-[Revision 4 manuscript](https://github.com/kummahiih/python-lattice-filtration-equations/blob/revision/arithmetic-control-v4/paper/arithmetic-control-v4/arithmetic-flag-control-v4.pdf) · [LaTeX and claim mappings](https://github.com/kummahiih/python-lattice-filtration-equations/tree/revision/arithmetic-control-v4/paper/arithmetic-control-v4) · [Published v3](https://certxiv.org/abs/certxiv:2612.00067v3) · [Claim statements](lean/AClaims.lean)
+[Published v4](https://certxiv.org/abs/certxiv:2612.00067v4) · [PDF](https://certxiv.org/pdf/certxiv:2612.00067v4.pdf) · [LaTeX and claim mappings](https://github.com/kummahiih/python-lattice-filtration-equations/tree/2083d8f142e770879ac01b256791e393f728fd17/paper/arithmetic-control-v4) · [Published v3](https://certxiv.org/abs/certxiv:2612.00067v3) · [Claim statements](lean/AClaims.lean)
 
 Given a rational flag, find the least index at which it becomes the canonical slope filtration, and count the distinct subgroups that work. For the complete coordinate flag of the cubic lattice in dimension four the answer is index **24** with **12** minimizers.
 
+## Verification and review
+
+The [v4 TCB-0 report](https://certxiv.org/objects/verifications/job-4b130bac6351/YBX7CYK3H5QOZ2TE3JQKF2L775/report.json) records a kernel replay of 31 Lean modules and successful runs of all three Python checks. The [claim table](https://certxiv.org/abs/certxiv:2612.00067v4#claims-heading) links 15 of the 19 author-supplied Lean declarations to individual checks. The [review notes](https://github.com/kummahiih/python-lattice-filtration-equations/blob/main/paper/arithmetic-control-v4/README.md#ai-review) identify the four declarations present in the [axiom audit](checks/Audit.lean) without individual links.
+
+The [provisional AI review of 23 December 2026](https://certxiv.org/abs/certxiv:2612.00067v4#ai-review-rev-fd299eb7daac) scored v4 **83/100** (sound, minor revisions) and **5/5 for methodological soundness**. The referee highlighted the least-tuple proof and the shortest-word construction. It also pointed out that the word and choice algorithms encode stages and enumerated choices. The geometric tests that determine which choices are admissible can still be expensive.
+
 ## Replay
 
-From the repository root with Lean 4.34.0 and Python 3.10 or later, run
+For the published version, use [commit `d8b218869bb1`](https://github.com/kummahiih/arithmetic-flag-control-lean/tree/d8b218869bb19c357bb43aade12db5f62ae6e9b5). From the repository root with Lean 4.34.0 and Python 3.10 or later, run
 
 ```sh
 sh replay.sh
@@ -43,6 +49,6 @@ The word `abcad` has cuts at positions 0, 4 and 5. The corresponding sets of bas
 
 ## Provenance
 
-The [v3 TCB-0 report](https://certxiv.org/objects/verifications/job-fbc7471fc98e/BBIDU5NYWWVF32QIJLOCEXGHGD/report.json) applies to the [v3 source at b7c4ba89bc7e](https://github.com/kummahiih/python-lattice-filtration-equations/tree/b7c4ba89bc7e90e37776dccde0c77d6605c20f75). Revision 4 has a separate verification target here. Its manuscript pins one commit of this repository.
+The [v3 TCB-0 report](https://certxiv.org/objects/verifications/job-fbc7471fc98e/BBIDU5NYWWVF32QIJLOCEXGHGD/report.json) applies to the [v3 source at b7c4ba89bc7e](https://github.com/kummahiih/python-lattice-filtration-equations/tree/b7c4ba89bc7e90e37776dccde0c77d6605c20f75).
 
 The 25 existing Lean modules were copied unchanged from that source, including `LatticeFiltration/FiltrationWords.lean` under its shorter module path. The six additions are AClaims, BlockEncoder, CategoryEquation, ChoiceRoots, CutScan and RootRowSum. The first two Python checks come from v3. The root checks are new. See the [MIT license](LICENSE) and [upstream notice](UPSTREAM-LICENSE).
